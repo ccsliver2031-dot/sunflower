@@ -1,0 +1,44 @@
+# ========================
+# 三角洲行动 敌人检测 配置文件
+# ========================
+
+# 类别配置
+classes:
+  - enemy
+  - teammate
+
+# 数据路径
+paths:
+  raw_images: ./data/raw           # 原始截图/抽帧
+  annotated_images: ./data/annotated  # 标注后的图片
+  dataset: ./date set              # YOLO格式数据集
+  models: ./models                 # 模型存放
+  runs: ./runs                     # 训练结果
+
+# 数据采集配置
+capture:
+  screenshot_dir: ./data/raw/screenshots
+  video_dir: ./data/raw/videos
+  frame_interval: 30               # 视频抽帧间隔(每N帧取1帧)
+
+# 自动标注配置 (supervision + 预训练YOLO)
+auto_annotate:
+  confidence_threshold: 0.3        # 置信度阈值
+  iou_threshold: 0.5               # NMS IoU阈值
+  # 用YOLO预训练模型中 person 类来初步框选游戏人物
+  pretrained_model: yolov8s.pt
+  target_class: 0                  # COCO中 0=person
+
+# 训练配置
+train:
+  model: yolov8s.pt                # small版，精度更好，4GB显存够用
+  epochs: 50
+  imgsz: 1280
+  batch: 4                         # RTX 3050 4GB显存，batch=4更稳定
+  device: 0                        # GPU编号
+
+# 推理配置
+detect:
+  confidence_threshold: 0.3
+  iou_threshold: 0.45
+  model_path: ./runs/detect/runs/enemy_detect/weights/best.pt

@@ -1,0 +1,30 @@
+# Pango Design Suite (PDS) ignore list
+# Logs and temporary files
+*.log
+*.jou
+*.pds.lock
+*.backup_*
+stdout.log
+stderr.log
+pds.log
+run.log
+configuration_tcl.log
+multiseed_summary.csv
+data.wf
+
+# Intermediate directories
+compile/
+constraint_check/
+device_map/
+generate_bitstream/
+log/
+logbackup/
+place_route/
+report_timing/
+synthesize/
+constraint_backup/
+temp_*/
+
+# OS generated files
+.DS_Store
+Thumbs.db

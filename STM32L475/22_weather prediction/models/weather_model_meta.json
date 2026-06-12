@@ -1,0 +1,17 @@
+{
+  "classes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "labels": {
+    "0": "clear",
+    "1": "partly_cloudy",
+    "2": "overcast",
+    "3": "rain"
+  },
+  "n_estimators": 7,
+  "max_depth": 4,
+  "target_mode": "grouped"
+}

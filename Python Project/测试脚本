@@ -1,0 +1,29 @@
+import serial
+
+# --- 配置区 ---
+COM_PORT = 'COM6'  # 记得换成你的串口号
+BAUD_RATE = 921600
+
+
+def monitor_live():
+    ser = serial.Serial(COM_PORT, BAUD_RATE, timeout=0.1)
+    print(f"Monitoring {COM_PORT}... Press Ctrl+C to stop.")
+
+    try:
+        while True:
+            # 尝试读取一小块数据
+            chunk = ser.read(1024)
+            if chunk:
+                # 打印收到的字节数和前 8 个字节的十六进制
+                print(f"Got {len(chunk)} bytes | Hex: {chunk[:8].hex()}")
+            else:
+                # 如果没收到，打印一个点表示程序没死
+                print(".", end="", flush=True)
+    except KeyboardInterrupt:
+        print("\nStopped.")
+    finally:
+        ser.close()
+
+
+if __name__ == "__main__":
+    monitor_live()

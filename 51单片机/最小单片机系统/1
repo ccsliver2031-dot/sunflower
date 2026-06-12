@@ -1,0 +1,30 @@
+#include <reg51.h>
+#include <intrins.h> // 包含 _nop_() 函数的头文件
+
+// 定义 P0.0 引脚连接到 LED
+sbit LED = P0^0;
+
+/**
+ * @brief 延时约 100 微秒 (μs)
+ * @note  基于 12MHz 晶振，一个 _nop_() 约等于 1μs 的延时。
+ * 函数调用和返回会额外消耗几个微秒，所以循环次数略小于100。
+ */
+void delay_100us() {
+    unsigned char i;
+    
+    // 循环大约 95 次，加上函数调用的开销，总延时接近 100μs
+    for (i = 0; i < 95; i++) {
+        _nop_(); // 执行一个空操作，延时一个机器周期
+    }
+}
+
+
+void main() {
+    while(1) {
+        LED = 0; // 点亮 LED (低电平有效)
+        delay_100us(); // 延时 0.1ms
+        
+        LED = 1; // 熄灭 LED (高电平有效，需要上拉电阻)
+        delay_100us(); // 延时 0.1ms
+    }
+}

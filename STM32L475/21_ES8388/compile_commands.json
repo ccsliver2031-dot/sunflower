@@ -1,0 +1,74 @@
+[
+  {
+    "directory": "D:/STM32 Cube Project/21_ES8388",
+    "arguments": [
+      "clang",
+      "-std=c11",
+      "-DUSE_HAL_DRIVER",
+      "-DSTM32L475xx",
+      "-ICore/Inc",
+      "-IDrivers/STM32L4xx_HAL_Driver/Inc",
+      "-IDrivers/STM32L4xx_HAL_Driver/Inc/Legacy",
+      "-IDrivers/CMSIS/Device/ST/STM32L4xx/Include",
+      "-IDrivers/CMSIS/Include",
+      "-IMDK-ARM/RTE/_21_ES8388",
+      "-c",
+      "Core/Src/main.c"
+    ],
+    "file": "Core/Src/main.c"
+  },
+  {
+    "directory": "D:/STM32 Cube Project/21_ES8388",
+    "arguments": [
+      "clang",
+      "-std=c11",
+      "-DUSE_HAL_DRIVER",
+      "-DSTM32L475xx",
+      "-ICore/Inc",
+      "-IDrivers/STM32L4xx_HAL_Driver/Inc",
+      "-IDrivers/STM32L4xx_HAL_Driver/Inc/Legacy",
+      "-IDrivers/CMSIS/Device/ST/STM32L4xx/Include",
+      "-IDrivers/CMSIS/Include",
+      "-IMDK-ARM/RTE/_21_ES8388",
+      "-c",
+      "Core/Src/stm32l4xx_hal_msp.c"
+    ],
+    "file": "Core/Src/stm32l4xx_hal_msp.c"
+  },
+  {
+    "directory": "D:/STM32 Cube Project/21_ES8388",
+    "arguments": [
+      "clang",
+      "-std=c11",
+      "-DUSE_HAL_DRIVER",
+      "-DSTM32L475xx",
+      "-ICore/Inc",
+      "-IDrivers/STM32L4xx_HAL_Driver/Inc",
+      "-IDrivers/STM32L4xx_HAL_Driver/Inc/Legacy",
+      "-IDrivers/CMSIS/Device/ST/STM32L4xx/Include",
+      "-IDrivers/CMSIS/Include",
+      "-IMDK-ARM/RTE/_21_ES8388",
+      "-c",
+      "Core/Src/stm32l4xx_it.c"
+    ],
+    "file": "Core/Src/stm32l4xx_it.c"
+  },
+  {
+    "directory": "D:/STM32 Cube Project/21_ES8388",
+    "arguments": [
+      "clang",
+      "-std=c11",
+      "-DUSE_HAL_DRIVER",
+      "-DSTM32L475xx",
+      "-ICore/Inc",
+      "-IDrivers/STM32L4xx_HAL_Driver/Inc",
+      "-IDrivers/STM32L4xx_HAL_Driver/Inc/Legacy",
+      "-IDrivers/CMSIS/Device/ST/STM32L4xx/Include",
+      "-IDrivers/CMSIS/Include",
+      "-IMDK-ARM/RTE/_21_ES8388",
+      "-c",
+      "Core/Src/system_stm32l4xx.c"
+    ],
+    "file": "Core/Src/system_stm32l4xx.c"
+  }
+]

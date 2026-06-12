@@ -1,0 +1,77 @@
+#配置版本
+#CubeVersion=6.9.0
+#MCU=STM32F103RCTx
+#ProjectName=ThreeMotor_Control
+
+#========================= 时钟配置 =========================
+RCC.Family=Medium
+RCC.HSEState=1
+RCC.HSEClock=8000000
+RCC.LSEState=0
+RCC.HSIState=1
+RCC.PLL.Enable=1
+RCC.PLL.Source=1
+RCC.PLL.MUL=9
+RCC.SysClock=72
+RCC.APB1Clock=36
+RCC.APB2Clock=72
+
+#========================= USART2 (串口屏) =========================
+USART2.BaudRate=115200
+USART2.DataBits=8
+USART2.Parity=0
+USART2.StopBits=1
+USART2.Mode=2
+USART2.Pins=2
+PA2.Mode=Asynchronous
+PA3.Mode=Asynchronous
+
+#========================= USART3 (从站通信) =========================
+USART3.BaudRate=115200
+USART3.DataBits=8
+USART3.Parity=0
+USART3.StopBits=1
+USART3.Mode=2
+USART3.Pins=2
+PB10.Mode=Asynchronous
+PB11.Mode=Asynchronous
+
+#========================= TIM1 (电机3: PA7, PA8) =========================
+#PA8 = TIM1_CH1 (输出)
+#PA7 = TIM1_CH1N (互补输出，可用于计数)
+TIM1.Enable=1
+TIM1.Channel=1
+TIM1.Prescaler=71
+TIM1.Period=999
+TIM1.ClockDivision=0
+TIM1.CounterMode=0
+TIM1.RepetitionCounter=0
+PA8.Signal=TIM1_CH1
+PA7.Signal=TIM1_CH1N
+
+#========================= TIM2 (电机2: PA5, PA6) =========================
+#PA5 = TIM2_CH1 (输出)
+#PA6 = TIM2_CH2 (可作为输入)
+TIM2.Enable=1
+TIM2.Channel=1
+TIM2.Prescaler=71
+TIM2.Period=999
+TIM2.ClockDivision=0
+TIM2.CounterMode=0
+PA5.Signal=TIM2_CH1
+PA6.Signal=TIM2_CH2
+
+#========================= TIM3 (电机1: PC6, PC7) =========================
+#PC6 = TIM3_CH1 (输出)
+#PC7 = TIM3_CH2 (可作为输入)
+TIM3.Enable=1
+TIM3.Channel=1
+TIM3.Prescaler=71
+TIM3.Period=999
+TIM3.ClockDivision=0
+TIM3.CounterMode=0
+PC6.Signal=TIM3_CH1
+PC7.Signal=TIM3_CH2
+
+#========================= GPIO配置 =========================
+#所有引脚已在上方配置

@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Keil
+*.o
+*.d
+*.axf
+*.htm
+*.lnp
+*.lst
+*.map
+*.crf
+*.dep
+*.tra
+*.hex
+*.sct
+*.iex
+*.bak
+Listings/
+Objects/
+Output/
+Debug/
+Release/
+RTE/
+DebugConfig/
+
+# YOLO
+runs/
+date set/
+*.pt
+
+# Data
+*.csv
+*.mat
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
